@@ -19,15 +19,38 @@ function fail(message) {
   process.exit(1);
 }
 
+function validDate(text) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return false;
+  const [year, month, day] = text.split('-').map(Number);
+  if (year < 1) return false;
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return date.getUTCFullYear() === year &&
+    date.getUTCMonth() === month - 1 &&
+    date.getUTCDate() === day;
+}
+
 function add(args) {
-  const title = args.join(' ').trim();
+  const hanIndex = args.indexOf('--han');
+  let titleArgs = args;
+  let due;
+  if (hanIndex >= 0) {
+    if (hanIndex !== args.length - 2) {
+      if (hanIndex === args.length - 1) fail('Thiếu giá trị sau --han.');
+      fail('Cách dùng: node todo.js add "<tên việc>" --han <YYYY-MM-DD>');
+    }
+    titleArgs = args.slice(0, hanIndex);
+    due = args[hanIndex + 1];
+    if (!validDate(due)) fail(`Ngày không hợp lệ: "${due}".`);
+  }
+  const title = titleArgs.join(' ').trim();
   if (title === '') fail('Tên việc không được rỗng.');
   const data = load();
   const task = { id: data.nextId, title, done: false };
+  if (due) task.due = due;
   data.tasks.push(task);
   data.nextId += 1;
   save(data);
-  console.log(`Đã thêm #${task.id}: ${task.title}`);
+  console.log(`Đã thêm #${task.id}: ${task.title}${due ? ` (hạn ${due})` : ''}`);
 }
 
 function list() {

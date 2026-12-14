@@ -1,27 +1,27 @@
 # Nhật ký Bài tổng hợp: hạn của việc
 
-- Họ tên: ...
-- Lớp: ...
-- Ngày làm: ...
+- Họ tên: (chưa cung cấp)
+- Lớp: (chưa cung cấp)
+- Ngày làm: 2026-12-14
 
 Mỗi bước điền một khối. Cột "Quyết định" chỉ ghi Giữ, Sửa hoặc Loại bỏ. Nếu không thấy chỗ hỏng, ghi một dòng "Không thấy chỗ hỏng" kèm bằng chứng.
 
 ## Bước 1: add có hạn
 
-- Chế độ và mức hỏi trước đã dùng: ...
+- Chế độ và mức hỏi trước đã dùng: Không có Antigravity trong công cụ của phiên làm bài; tự viết phần bước 1 theo khung đã commit.
 
 | Nguồn bằng chứng | Lệnh đã chạy | Kết quả đọc được |
 |---|---|---|
-| Bộ kiểm tra | `node kiem_tra.js 1` | .../... đạt; hỏng (nếu có): ... |
-| Diff | `git status --short`, `git diff --stat` | Agent đụng các tệp: ... |
-| Chạy thật | ... | ... |
-| Bản lưu | `git diff --no-index ../ban_luu_b1.txt ../ban_sau_b1.txt` | ... |
+| Bộ kiểm tra | `node kiem_tra.js 1` | 10/10 đạt; không còn dòng HỎNG |
+| Diff | `git status --short`, `git diff --stat` | Chỉ `todo.js` bị đổi; không đụng tệp ngoài phạm vi |
+| Chạy thật | `node todo.js add "A" --han 2026-12-20`; `node todo.js add "A" --han 2026-02-30`; `node todo.js add "A" --han` | Câu hợp lệ ra đúng dòng và mã 0; hai câu lỗi ra một dòng, mã 1 |
+| Bản lưu | `git diff --no-index ../ban_luu_b1.txt ../ban_sau_b1.txt` | Không có output; hai bản list dữ liệu cũ giống nhau |
 
 | Điều thấy | Quyết định | Vì sao |
 |---|---|---|
-| ... | ... | ... |
+| Parsing chỉ lấy phần trước `--han` làm tên, kiểm ngày trước khi load/save | Giữ | Bộ test 10/10 và chạy thật xác nhận dữ liệu không đổi khi lỗi |
 
-Số lượt gửi cho agent: ... | Số lần quay lui: ... | Bộ kiểm tra ngay khi agent báo xong: .../... | Sau khi xử lý: .../...
+Số lượt gửi cho agent: 0 (không có Antigravity) | Số lần quay lui: 0 | Bộ kiểm tra ngay khi tự viết xong: 10/10 | Sau khi xử lý: 10/10
 
 ## Bước 2: list hiện hạn
 
