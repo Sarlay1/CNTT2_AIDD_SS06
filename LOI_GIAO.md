@@ -23,11 +23,15 @@ Tiêu chí hoàn thành:
 ## Bước 2
 
 ```text
-Mục tiêu: ...
-Bối cảnh: ...
-Ràng buộc: ...
+Mục tiêu: Sửa lệnh list để hiện hạn của việc có due nhưng giữ nguyên dòng của việc không có due.
+Bối cảnh: Bước 1 đã xong: add có --han kiểm ngày thật, lưu due và add cũ vẫn giữ output/data cũ.
+Ràng buộc: Chỉ sửa todo.js; giữ nguyên thứ tự id, trạng thái done, dữ liệu cũ và output của việc không có due.
 Tiêu chí hoàn thành:
-- ...
+- `node todo.js list` hiện `#1 [ ] A (hạn 2026-12-20)` cho việc có due và giữ dòng cũ của việc không có due.
+- `node todo.js list` vẫn hiện `#1 [x] A (hạn 2026-12-20)` khi việc có hạn đã xong.
+- `node todo.js list` đọc dữ liệu cũ không có due và in đúng ba dòng cũ, không sập.
+- `node todo.js done 1` trên việc có due không làm mất trường due.
+- `node todo.js list` không ghi dữ liệu hoặc thay đổi thứ tự các việc.
 ```
 
 ## Bước 3
