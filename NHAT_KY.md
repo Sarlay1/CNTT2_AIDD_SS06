@@ -42,17 +42,17 @@ Số lượt gửi cho agent: 0 (không có Antigravity) | Số lần quay lui: 
 
 ## Bước 3: lệnh due
 
-- Chế độ và mức hỏi trước đã dùng: ...
+- Chế độ và mức hỏi trước đã dùng: Không có Antigravity trong công cụ của phiên làm bài; tự viết phần bước 3 theo khung đã commit.
 
 | Nguồn bằng chứng | Lệnh đã chạy | Kết quả đọc được |
 |---|---|---|
-| Bộ kiểm tra | `node kiem_tra.js 3` | ... |
-| Diff | ... | ... |
-| Chạy thật | ... | ... |
-| Bản lưu | `git diff --no-index ../ban_luu_b3.txt ../ban_sau_b3.txt` | ... |
+| Bộ kiểm tra | `node kiem_tra.js 3` | 20/20 đạt; không còn dòng HỎNG |
+| Diff | `git status --short`, `git diff --stat` | Chỉ `todo.js` bị đổi; diff có 26 dòng thêm, 2 dòng đổi |
+| Chạy thật | `node todo.js due 2026-12-20`; `node todo.js due 2026-12-31`; `node todo.js due 2026-13-40` | due 20/12 trả đúng thứ tự và quá hạn; due 31/12 loại done/không hạn; ngày sai mã 1 |
+| Bản lưu | `git diff --no-index ../ban_luu_b3.txt ../ban_sau_b3.txt` | Không có output; hai bản list dữ liệu cũ giống nhau |
 
 | Điều thấy | Quyết định | Vì sao |
 |---|---|---|
-| ... | ... | ... |
+| Chỉ đọc dữ liệu trong due, không save | Giữ | Test 20/20 xác nhận todos.json không đổi; chạy thật cũng không ghi |
 
-Số lượt gửi cho agent: ... | Số lần quay lui: ... | Bộ kiểm tra ngay khi agent báo xong: .../... | Sau khi xử lý: .../...
+Số lượt gửi cho agent: 0 (không có Antigravity) | Số lần quay lui: 0 | Bộ kiểm tra ngay khi tự viết xong: 20/20 | Sau khi xử lý: 20/20
