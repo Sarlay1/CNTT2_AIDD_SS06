@@ -37,9 +37,14 @@ Tiêu chí hoàn thành:
 ## Bước 3
 
 ```text
-Mục tiêu: ...
-Bối cảnh: ...
-Ràng buộc: ...
+Mục tiêu: Thêm lệnh due để truy vấn các việc chưa xong, có hạn và đến hoặc quá ngày được chọn.
+Bối cảnh: Bước 1 đã lưu due; bước 2 đã hiện due trong list và dữ liệu cũ vẫn đọc đúng.
+Ràng buộc: Chỉ sửa todo.js; due chỉ đọc, không ghi dữ liệu; giữ nguyên add/list/done và validate ngày bằng cùng quy tắc thật trên lịch.
 Tiêu chí hoàn thành:
-- ...
+- `node todo.js due 2026-12-20` chỉ lấy việc chưa xong có due <= ngày đó, sort hạn tăng rồi id tăng và đánh dấu quá hạn khi due < ngày.
+- `node todo.js due 2026-12-31` loại việc đã xong và việc không có due nhưng vẫn đưa việc xa còn hạn.
+- `node todo.js due 2026-12-01` in `Không có việc đến hạn.` và thoát 0 khi không có việc phù hợp.
+- `node todo.js due` dùng ngày hôm nay của máy và chỉ in việc có due bằng ngày hôm nay.
+- `node todo.js due 2026-13-40` báo lỗi một dòng, thoát 1 và không ghi dữ liệu.
+- `node todo.js due 2026-12-31` không đổi todos.json.
 ```
